@@ -231,3 +231,9 @@ from (values
    'Pick one subsystem (brakes, steering, body). Write: goal, constraints, options, decision, test plan.', 2)
 ) as v(course_id, kind, title, url, description, position)
 where not exists (select 1 from public.course_items);
+
+-- ----- Club settings for the demo -----------------------------------------------------
+update public.club_settings
+   set club_name = 'Demo Electrathon Club',
+       tagline   = 'We design, build and race an electric car.'
+ where id;
