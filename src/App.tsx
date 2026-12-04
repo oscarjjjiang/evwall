@@ -13,7 +13,10 @@ import Sponsors from './pages/Sponsors'
 import TaskDetail from './pages/TaskDetail'
 import Timeline from './pages/Timeline'
 import TaskForm from './pages/TaskForm'
+import ClubSettings from './pages/admin/ClubSettings'
 import Members from './pages/admin/Members'
+import Hub from './pages/Hub'
+import WeeklyReview from './pages/WeeklyReview'
 
 function RequireAuth() {
   const { session, loading } = useAuth()
@@ -45,11 +48,14 @@ export default function App() {
           <Route path="tasks/:id" element={<TaskDetail />} />
           <Route path="tasks/:id/edit" element={<TaskForm />} />
           <Route path="timeline" element={<Timeline />} />
+          <Route path="review" element={<WeeklyReview />} />
+          <Route path="hub" element={<Hub />} />
           <Route path="sponsors" element={<Sponsors />} />
           <Route path="sponsors/:id" element={<SponsorDetail />} />
           <Route path="account" element={<Account />} />
           <Route element={<RequireAdmin />}>
             <Route path="admin/members" element={<Members />} />
+            <Route path="admin/settings" element={<ClubSettings />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Route>
