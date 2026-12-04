@@ -1,1 +1,19 @@
 @import "tailwindcss";
+
+/* ----- Timeline (frappe-gantt) tweaks ----------------------------------------- */
+.evwall-gantt .gantt-container {
+  --g-bar-border: transparent;
+  font-family: inherit;
+  max-height: 70vh;
+}
+/* Blocked tasks get a red outline so they stand out on the timeline. */
+.evwall-gantt .bar-wrapper.is-blocked .bar {
+  stroke: #dc2626;
+  stroke-width: 2;
+}
+.evwall-gantt .bar-wrapper.is-done .bar-label {
+  opacity: 0.7;
+}
+.evwall-gantt .bar-label {
+  font-weight: 500;
+}
