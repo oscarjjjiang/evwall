@@ -10,7 +10,7 @@ import { STAGES } from '../lib/types'
 
 export default function MyTasks() {
   const dir = useDirectory()
-  const { me, tracksOf, leadsOf, club } = dir
+  const { me, tracksOf, leadsOf, club, isAdmin, profiles } = dir
   const { data: tasks, error, loading, reload } = useAsync(
     () =>
       run(
@@ -44,6 +44,20 @@ export default function MyTasks() {
         }
         actions={<ButtonLink to="/board" variant="secondary">See the whole board</ButtonLink>}
       />
+
+      {/* First-run checklist for a brand-new team: shown to admins until the club is named. */}
+      {isAdmin && club.club_name === 'EVWall' && (
+        <Card className="mb-6 border-amber-300 bg-amber-50 p-5">
+          <h2 className="font-semibold text-amber-950">🏁 Set up your Electrathon team</h2>
+          <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-amber-950">
+            <li><Link className="underline" to="/admin/settings">Club settings</Link>: your team’s name, tagline, and tracks (rename, recolour or add your own).</li>
+            <li><Link className="underline" to="/admin/members">Members</Link>: invite your team and choose who leads each track{profiles.length > 1 ? ` (${profiles.length} people so far)` : ''}.</li>
+            <li><Link className="underline" to="/tasks/new">Create the first tasks</Link>, each with a clear “what done looks like”.</li>
+            <li><Link className="underline" to="/hub">Hub</Link>: add your next meeting, sponsors and courses.</li>
+          </ol>
+          <p className="mt-2 text-xs text-amber-900">This box disappears once you rename the club.</p>
+        </Card>
+      )}
 
       <div className="grid gap-6 xl:grid-cols-[1fr_18rem]">
         <div className="min-w-0">

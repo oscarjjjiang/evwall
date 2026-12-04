@@ -199,3 +199,27 @@ describe('Seed data', () => {
     await expect(db.exec(read('supabase', 'seed.sql'))).resolves.toBeDefined()
   })
 })
+
+describe('Removing the demo data (supabase/remove-demo-data.sql)', () => {
+  const script = () => read('supabase', 'remove-demo-data.sql')
+
+  it('refuses to run while the only admin is a demo account', async () => {
+    await db.exec('begin')
+    await expect(db.exec(script())).rejects.toThrow(/admin first/i)
+  })
+
+  it('removes demo people, tasks, sponsors and meetings but keeps your admin and the courses', async () => {
+    await db.exec('begin')
+    const me = 'f0000000-0000-4000-8000-000000000001'
+    await db.exec(`insert into auth.users (id, email, raw_user_meta_data) values ('${me}', 'coach@school.org', '{"full_name":"Coach"}')`)
+    await db.exec(`update profiles set role = 'admin' where id = '${me}'`)
+    await db.exec(script())
+    const count = async (q: string) => Number((await db.query<{ n: number }>(`select count(*)::int as n from ${q}`)).rows[0].n)
+    expect(await count(`profiles`)).toBe(1)
+    expect(await count(`tasks`)).toBe(0)
+    expect(await count(`sponsors`)).toBe(0)
+    expect(await count(`meetings`)).toBe(0)
+    expect(await count(`courses`)).toBe(4)
+    expect(await count(`tracks`)).toBe(4)
+  })
+})
