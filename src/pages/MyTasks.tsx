@@ -17,7 +17,7 @@ export default function MyTasks() {
         supabase
           .from('tasks')
           .select('*')
-          .or(`owner_id.eq.${me.id},backup_id.eq.${me.id}`),
+          .eq('owner_id', me.id),
       ),
     [me.id],
   )
@@ -56,7 +56,7 @@ export default function MyTasks() {
                 <li>
                   1. Open the <Link to="/board" className="underline">Board</Link> and look at your tracks’ tasks to see what the club is working on.
                 </li>
-                <li>2. Ask a lead (listed on the right) to assign you a task, or to be the backup on one.</li>
+                <li>2. Ask a lead (listed on the right) to assign you a task.</li>
                 <li>3. Once you own a task it shows up here. Move it along as you work, and add proof when it’s done.</li>
               </ol>
             </EmptyState>
@@ -127,7 +127,7 @@ export default function MyTasks() {
           <Card className="p-4 text-sm text-slate-700">
             <h2 className="font-semibold text-slate-900">How tasks work</h2>
             <ul className="mt-2 list-disc space-y-1 pl-4 text-xs">
-              <li><b>Owner</b> does the work. <b>Backup</b> can step in and knows the details.</li>
+              <li>Every task has one <b>owner</b>: the person who does it.</li>
               <li>Each task says what <b>“done” looks like</b>. Open it to read that first.</li>
               <li>Stuck? Open the task and mark it <b>Blocked</b> with a one-line reason.</li>
               <li>A task needs <b>proof</b> (photo, file or link) before it can be Done.</li>

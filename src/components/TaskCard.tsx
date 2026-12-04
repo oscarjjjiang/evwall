@@ -25,7 +25,7 @@ export default function TaskCard({
   onChanged?: () => void
   showOwner?: boolean
 }) {
-  const { trackById, profileById, canEditTask, me } = useDirectory()
+  const { trackById, profileById, canEditTask } = useDirectory()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
@@ -36,7 +36,6 @@ export default function TaskCard({
   const editable = canEditTask(task)
   const prev = prevStage(task.stage)
   const next = nextStage(task.stage)
-  const myRole = task.owner_id === me.id ? 'Owner' : task.backup_id === me.id ? 'Backup' : null
 
   async function move(stage: NonNullable<typeof next>) {
     setBusy(true)
@@ -57,7 +56,6 @@ export default function TaskCard({
       <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
         <TrackChip track={track} size="sm" />
         {task.is_blocked && <Badge tone="red">Blocked</Badge>}
-        {myRole && <Badge tone={myRole === 'Owner' ? 'violet' : 'sky'}>{myRole}</Badge>}
         {task.proof_required && task.stage !== 'done' && <Badge tone="amber">Proof needed</Badge>}
       </div>
       <h3 className="text-sm leading-snug font-semibold text-slate-900">

@@ -64,7 +64,7 @@ src/                   the React app
 |---|---|
 | Logged out | nothing |
 | Any member | read everything except sponsor contacts; mark any task **blocked** |
-| Owner / backup of a task | move its stage, unblock it, add/remove proof |
+| Owner of a task | move its stage, unblock it, add/remove proof |
 | Lead | everything above + create/edit/delete tasks in tracks they belong to; see sponsor contacts; manage meetings (Education leads: courses) |
 | Admin | everything, including sponsors, tracks, roles |
 
@@ -73,7 +73,7 @@ the SQL editor or a future MCP server:
 
 - A task can't move to **Done** without at least one proof, and you can't
   delete the last proof of a Done task.
-- Owners/backups who aren't leads can change only stage and blocked status.
+- Task owners who aren't leads can change only stage and blocked status.
   Changes to any other column are rejected.
 - Only admins can change roles or teams, and there is always at least one admin.
 - `car_part` only on Build tasks; a blocked task needs a one-line reason.

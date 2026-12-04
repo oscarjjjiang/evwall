@@ -37,7 +37,7 @@ function eventText(e: TaskEvent): string {
     case 'stage_changed': return `moved it from ${stageLabel(e.from_stage!)} to ${stageLabel(e.to_stage!)}`
     case 'blocked': return `marked it blocked: “${e.note}”`
     case 'unblocked': return 'unblocked it'
-    case 'reassigned': return 'changed the owner or backup'
+    case 'reassigned': return 'changed the owner'
     case 'proof_added': return `added proof${e.note ? `: ${e.note}` : ''}`
     case 'proof_removed': return `removed proof${e.note ? `: ${e.note}` : ''}`
   }
@@ -47,7 +47,7 @@ export default function TaskDetail() {
   const { id = '' } = useParams()
   const navigate = useNavigate()
   const dir = useDirectory()
-  const { trackById, profileById, canEditTask, canManageTrack, leadsOf } = dir
+  const { trackById, profileById, canEditTask, canManageTrack } = dir
 
   const { data, error, loading, reload } = useAsync(async () => {
     const [taskRes, proofs, events] = await Promise.all([
@@ -199,7 +199,7 @@ export default function TaskDetail() {
             )
           })}
         </ol>
-        {!editable && <p className="mt-2 text-xs text-slate-500">Only the owner, backup, track lead or an admin can change the stage.</p>}
+        {!editable && <p className="mt-2 text-xs text-slate-500">Only the owner, a lead of this track or an admin can change the stage.</p>}
       </Card>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
@@ -319,12 +319,7 @@ export default function TaskDetail() {
         <aside className="space-y-4">
           <Card className="p-4">
             <dl className="space-y-3">
-              <Person label="Owner (does the work)" person={profileById(task.owner_id)} />
-              <Person label="Backup (can step in)" person={profileById(task.backup_id)} />
-              <div>
-                <dt className="text-xs text-slate-500">Track lead (ask them if stuck)</dt>
-                <dd className="text-sm text-slate-900">{leadsOf(task.track_id).map((l) => l.full_name).join(', ') || '—'}</dd>
-              </div>
+              <Person label="Owner" person={profileById(task.owner_id)} />
             </dl>
           </Card>
           <Card className="p-4">
@@ -333,7 +328,7 @@ export default function TaskDetail() {
               <div>
                 <dt className="text-xs text-slate-500">Due</dt>
                 <dd>{formatDate(task.due_date, true)}</dd>
-                {task.due_date && task.stage !== 'done' && (
+                {task.due_date && task.stage !== 'done' && due.tone !== 'normal' && (
                   <dd className={cx('text-xs', due.tone === 'overdue' ? 'text-red-700' : 'text-slate-500')}>{due.text}</dd>
                 )}
               </div>

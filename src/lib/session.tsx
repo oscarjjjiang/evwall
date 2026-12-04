@@ -48,8 +48,8 @@ export type Directory = {
   tracksOf: (profileId: string) => Track[]
   /** Admin, or lead of the task's track: may edit everything on a task. */
   canManageTrack: (trackId: string) => boolean
-  /** canManage, or owner/backup: may move stage, unblock, add proof. */
-  canEditTask: (task: Pick<Task, 'track_id' | 'owner_id' | 'backup_id'>) => boolean
+  /** canManage, or the owner: may move stage, unblock, add proof. */
+  canEditTask: (task: Pick<Task, 'track_id' | 'owner_id'>) => boolean
   reload: () => Promise<void>
 }
 
@@ -111,7 +111,7 @@ export function DirectoryProvider({ userId, children }: { userId: string; childr
           .filter((t): t is Track => !!t),
       canManageTrack,
       canEditTask: (task) =>
-        canManageTrack(task.track_id) || task.owner_id === userId || task.backup_id === userId,
+        canManageTrack(task.track_id) || task.owner_id === userId,
       reload: load,
     }
   }, [raw, userId, load])

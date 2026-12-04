@@ -439,7 +439,6 @@ export type Database = {
       }
       tasks: {
         Row: {
-          backup_id: string | null
           blocked_at: string | null
           blocked_by: string | null
           blocked_reason: string | null
@@ -462,7 +461,6 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
-          backup_id?: string | null
           blocked_at?: string | null
           blocked_by?: string | null
           blocked_reason?: string | null
@@ -484,7 +482,6 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          backup_id?: string | null
           blocked_at?: string | null
           blocked_by?: string | null
           blocked_reason?: string | null
@@ -506,13 +503,6 @@ export type Database = {
           updated_at?: string
         }
         Relationships: [
-          {
-            foreignKeyName: "tasks_backup_id_fkey"
-            columns: ["backup_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
           {
             foreignKeyName: "tasks_blocked_by_fkey"
             columns: ["blocked_by"]

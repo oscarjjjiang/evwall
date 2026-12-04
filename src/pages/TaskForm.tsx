@@ -13,7 +13,6 @@ type FormState = {
   definition_of_done: string
   track_id: string
   owner_id: string
-  backup_id: string
   start_date: string
   due_date: string
   stage: Stage
@@ -53,7 +52,6 @@ export default function TaskForm() {
       definition_of_done: t?.definition_of_done ?? '',
       track_id: t?.track_id ?? manageableTracks[0]?.id ?? '',
       owner_id: t?.owner_id ?? me.id,
-      backup_id: t?.backup_id ?? '',
       start_date: t?.start_date ?? '',
       due_date: t?.due_date ?? '',
       stage: t?.stage ?? 'not_started',
@@ -80,7 +78,6 @@ export default function TaskForm() {
   async function submit(e: FormEvent) {
     e.preventDefault()
     setError(null)
-    if (form!.backup_id && form!.backup_id === form!.owner_id) return setError('The backup must be a different person from the owner.')
     if (form!.start_date && form!.due_date && form!.due_date < form!.start_date) return setError('The due date is before the start date.')
     setBusy(true)
     const row = {
@@ -89,7 +86,6 @@ export default function TaskForm() {
       definition_of_done: form!.definition_of_done.trim(),
       track_id: form!.track_id,
       owner_id: form!.owner_id,
-      backup_id: form!.backup_id || null,
       start_date: form!.start_date || null,
       due_date: form!.due_date || null,
       stage: form!.stage,
@@ -107,7 +103,7 @@ export default function TaskForm() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader title={editing ? 'Edit task' : 'New task'} subtitle="A good task has one owner, a due date, and a clear “what done looks like”." />
+      <PageHeader title={editing ? 'Edit task' : 'New task'} subtitle="A good task has an owner, a due date, and a clear “what done looks like”." />
       <form onSubmit={submit}>
         <Card className="space-y-5 p-5">
           <Field label="Title" htmlFor="title" hint="Start with a verb: “Wire battery harness”, “Email sponsor update”.">
@@ -128,12 +124,6 @@ export default function TaskForm() {
             <Field label="Owner" htmlFor="owner" hint="The one person responsible.">
               <Select id="owner" value={form.owner_id} onChange={(e) => up('owner_id', e.target.value)}>
                 {people.map((p) => <option key={p.id} value={p.id}>{p.full_name}</option>)}
-              </Select>
-            </Field>
-            <Field label="Backup" htmlFor="backup" hint="Someone who can step in.">
-              <Select id="backup" value={form.backup_id} onChange={(e) => up('backup_id', e.target.value)}>
-                <option value="">No backup</option>
-                {people.filter((p) => p.id !== form.owner_id).map((p) => <option key={p.id} value={p.id}>{p.full_name}</option>)}
               </Select>
             </Field>
             <Field label="Start date" htmlFor="start">

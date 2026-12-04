@@ -37,7 +37,7 @@ export default function Board() {
   const filtered = (tasks ?? []).filter((t) => {
     if (trackFilter.length && !trackFilter.includes(t.track_id)) return false
     if (stage && t.stage !== stage) return false
-    if (owner && t.owner_id !== owner && t.backup_id !== owner) return false
+    if (owner && t.owner_id !== owner) return false
     if (team && profileById(t.owner_id)?.team !== team) return false
     if (blockedOnly && !t.is_blocked) return false
     if (q) {
@@ -86,7 +86,7 @@ export default function Board() {
             {STAGES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
           </Select>
           <Select value={owner} onChange={(e) => set('owner', e.target.value)} aria-label="Person">
-            <option value="">Anyone</option>
+            <option value="">Any owner</option>
             <option value={me.id}>Me</option>
             {profiles.filter((p) => p.is_active && p.id !== me.id).map((p) => <option key={p.id} value={p.id}>{p.full_name}</option>)}
           </Select>
