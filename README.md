@@ -16,12 +16,13 @@ one shared board.
    `VITE_` prefix ends up in the browser.
 3. **Push the schema and sample data:**
    ```sh
-   npx supabase login
+   npx supabase login            # in a real terminal window; in PowerShell use npx.cmd
    npx supabase link --project-ref <your-project-ref>
-   npx supabase db push --include-seed
+   npx supabase db push --remote --include-seed
    ```
-   If `--include-seed` isn't supported by your CLI, run `npx supabase db push`,
-   then paste `supabase/seed.sql` into *Dashboard → SQL Editor* and run it.
+   `--remote` targets the hosted project (without it the CLI looks for a local
+   Docker database). Later schema changes: add a new migration file and run
+   `npx supabase db push --remote` (without `--include-seed`).
 4. **Make sign-up invite-only:** *Authentication → Sign In / Providers →*
    turn off **Allow new users to sign up**. Every logged-in user can read the
    board, so only invited people should be able to log in.

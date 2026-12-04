@@ -14,10 +14,13 @@ export default function SetupCheck() {
   useEffect(() => {
     supabase
       .from('tracks')
-      .select('id', { count: 'exact', head: true })
-      .then(({ count, error }) => {
-        if (error) setStatus({ state: 'error', message: error.message })
-        else setStatus({ state: 'ok', visibleTracks: count ?? 0 })
+      .select('id')
+      .then(({ data, error }) => {
+        // 42501 = "permission denied": logged-out visitors have no table
+        // access at all, which proves we reached the database and it is locked.
+        if (error?.code === '42501') setStatus({ state: 'ok', visibleTracks: 0 })
+        else if (error) setStatus({ state: 'error', message: error.message })
+        else setStatus({ state: 'ok', visibleTracks: data.length })
       })
   }, [])
 
@@ -34,7 +37,7 @@ export default function SetupCheck() {
             <p className="mt-2 text-sm text-slate-600">
               Tracks visible while logged out: <b>{status.visibleTracks}</b>.{' '}
               {status.visibleTracks === 0
-                ? 'That is correct: Row Level Security hides everything until you log in.'
+                ? 'That is correct: logged-out visitors can see nothing until they log in.'
                 : 'Expected 0. Check that RLS is enabled on the tracks table.'}
             </p>
           </>
