@@ -1,22 +1,26 @@
+import { lazy, Suspense } from 'react'
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router'
 import Layout from './components/Layout'
 import { Loading } from './components/ui'
 import { DirectoryProvider, useAuth, useDirectory } from './lib/session'
-import Account from './pages/Account'
-import Board from './pages/Board'
 import Login from './pages/Login'
 import MyTasks from './pages/MyTasks'
-import NotFound from './pages/NotFound'
-import SetPassword from './pages/SetPassword'
-import SponsorDetail from './pages/SponsorDetail'
-import Sponsors from './pages/Sponsors'
-import TaskDetail from './pages/TaskDetail'
-import Timeline from './pages/Timeline'
-import TaskForm from './pages/TaskForm'
-import ClubSettings from './pages/admin/ClubSettings'
-import Members from './pages/admin/Members'
-import Hub from './pages/Hub'
-import WeeklyReview from './pages/WeeklyReview'
+
+// Pages other than login and My Tasks load on first visit, so phones download less up front.
+// (The Timeline's chart library, for example, only downloads when someone opens the Timeline.)
+const Account = lazy(() => import('./pages/Account'))
+const Board = lazy(() => import('./pages/Board'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+const SetPassword = lazy(() => import('./pages/SetPassword'))
+const SponsorDetail = lazy(() => import('./pages/SponsorDetail'))
+const Sponsors = lazy(() => import('./pages/Sponsors'))
+const TaskDetail = lazy(() => import('./pages/TaskDetail'))
+const TaskForm = lazy(() => import('./pages/TaskForm'))
+const Timeline = lazy(() => import('./pages/Timeline'))
+const WeeklyReview = lazy(() => import('./pages/WeeklyReview'))
+const Hub = lazy(() => import('./pages/Hub'))
+const ClubSettings = lazy(() => import('./pages/admin/ClubSettings'))
+const Members = lazy(() => import('./pages/admin/Members'))
 
 function RequireAuth() {
   const { session, loading } = useAuth()
@@ -37,6 +41,7 @@ function RequireAdmin() {
 
 export default function App() {
   return (
+    <Suspense fallback={<Loading />}>
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/set-password" element={<SetPassword />} />
@@ -61,5 +66,6 @@ export default function App() {
         </Route>
       </Route>
     </Routes>
+    </Suspense>
   )
 }

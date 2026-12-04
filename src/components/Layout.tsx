@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 import { supabase } from '../lib/supabase'
 import { useDirectory } from '../lib/session'
 import ThemeSwitcher from './ThemeSwitcher'
-import { cx } from './ui'
+import { cx, Loading } from './ui'
 
 type NavItem = { to: string; label: string; end?: boolean }
 const MAIN_NAV: NavItem[] = [
@@ -106,7 +106,9 @@ export default function Layout() {
       </header>
 
       <main id="main" className="mx-auto max-w-7xl px-4 py-6 sm:py-8">
-        <Outlet />
+        <Suspense fallback={<Loading />}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   )
