@@ -8,6 +8,8 @@ import Login from './pages/Login'
 import MyTasks from './pages/MyTasks'
 import NotFound from './pages/NotFound'
 import SetPassword from './pages/SetPassword'
+import SponsorDetail from './pages/SponsorDetail'
+import Sponsors from './pages/Sponsors'
 import TaskDetail from './pages/TaskDetail'
 import TaskForm from './pages/TaskForm'
 import Members from './pages/admin/Members'
@@ -41,6 +43,8 @@ export default function App() {
           <Route path="tasks/new" element={<TaskForm />} />
           <Route path="tasks/:id" element={<TaskDetail />} />
           <Route path="tasks/:id/edit" element={<TaskForm />} />
+          <Route path="sponsors" element={<Sponsors />} />
+          <Route path="sponsors/:id" element={<SponsorDetail />} />
           <Route path="account" element={<Account />} />
           <Route element={<RequireAdmin />}>
             <Route path="admin/members" element={<Members />} />

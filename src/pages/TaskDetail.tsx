@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import ProofUploader from '../components/ProofUploader'
+import TaskLinks from '../components/TaskLinks'
 import { Alert, Badge, Button, ButtonLink, Card, cx, EmptyState, Input, Loading, StageBadge, TrackChip } from '../components/ui'
 import { useAsync } from '../hooks/useAsync'
 import { dueLabel, formatDate } from '../lib/dates'
@@ -300,6 +301,8 @@ export default function TaskDetail() {
             )}
           </section>
 
+
+          <TaskLinks task={task} />
 
           {/* Activity */}
           <section aria-labelledby="act-h">
