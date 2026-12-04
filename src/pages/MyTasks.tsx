@@ -130,7 +130,7 @@ export default function MyTasks() {
               <li>Every task has one <b>owner</b>: the person who does it.</li>
               <li>Each task says what <b>“done” looks like</b>. Open it to read that first.</li>
               <li>Stuck? Open the task and mark it <b>Blocked</b> with a one-line reason.</li>
-              <li>A task needs <b>proof</b> (photo, file or link) before it can be Done.</li>
+              <li>Add <b>proof</b> (photo, file or link) with the 📎 button. Tasks marked <i>Proof needed</i> can’t be Done without it.</li>
             </ul>
           </Card>
         </aside>

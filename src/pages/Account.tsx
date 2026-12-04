@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Alert, Badge, Button, Card, Field, Input, PageHeader, TrackChip } from '../components/ui'
+import ThemeSwitcher from '../components/ThemeSwitcher'
 import { friendlyError } from '../lib/errors'
 import { useDirectory } from '../lib/session'
 import { supabase } from '../lib/supabase'
@@ -37,6 +38,14 @@ export default function Account() {
           {tracksOf(me.id).map((t) => <TrackChip key={t.id} track={t} />)}
         </div>
         <p className="mt-2 text-xs text-slate-500">Role, team and tracks are set by a club admin.</p>
+      </Card>
+
+      <Card className="mb-6 flex flex-wrap items-center justify-between gap-3 p-5">
+        <div>
+          <h2 className="font-semibold text-slate-900">Colour mode</h2>
+          <p className="text-xs text-slate-500">Auto follows your device’s setting. Saved on this device.</p>
+        </div>
+        <ThemeSwitcher showLabels />
       </Card>
 
       <Card className="mb-6 p-5">

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 import { supabase } from '../lib/supabase'
 import { useDirectory } from '../lib/session'
+import ThemeSwitcher from './ThemeSwitcher'
 import { cx } from './ui'
 
 type NavItem = { to: string; label: string; end?: boolean }
@@ -60,6 +61,7 @@ export default function Layout() {
           </nav>
 
           <div className="ml-auto hidden items-center gap-2 lg:flex">
+            <ThemeSwitcher />
             <NavLink to="/account" className="text-sm text-slate-700 hover:underline">
               {me.full_name || me.email}
             </NavLink>
@@ -90,10 +92,11 @@ export default function Layout() {
                 </NavLink>
               ))}
             </div>
-            <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-sm">
+            <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-sm">
               <NavLink to="/account" className="text-slate-700">
                 {me.full_name || me.email}
               </NavLink>
+              <ThemeSwitcher />
               <button onClick={() => supabase.auth.signOut()} className="text-slate-500">
                 Log out
               </button>

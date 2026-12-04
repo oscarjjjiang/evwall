@@ -1,4 +1,13 @@
 @import "tailwindcss";
+@import "./dark-palette.css";
+
+/* Lets `dark:` classes work too, for the rare spot that needs one. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Page colour behind everything (also shows when you over-scroll on a phone). */
+body {
+  @apply bg-slate-50 text-slate-900;
+}
 
 /* ----- Timeline (frappe-gantt) tweaks ----------------------------------------- */
 .evwall-gantt .gantt-container {

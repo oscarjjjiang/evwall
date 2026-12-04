@@ -128,7 +128,7 @@ export default function Members() {
                 {tracks.map((t) => {
                   const on = form.track_ids.includes(t.id)
                   return (
-                    <label key={t.id} className={cx('cursor-pointer rounded-full border px-3 py-1 text-sm', on ? 'text-white' : 'bg-white text-slate-700')} style={on ? { backgroundColor: t.color, borderColor: t.color } : undefined}>
+                    <label key={t.id} className={cx('cursor-pointer rounded-full border px-3 py-1 text-sm', on ? 'text-[#fff]' : 'bg-white text-slate-700')} style={on ? { backgroundColor: t.color, borderColor: t.color } : undefined}>
                       <input
                         type="checkbox"
                         className="sr-only"
@@ -188,7 +188,7 @@ export default function Members() {
                           key={t.id}
                           onClick={() => toggleTrack(p, t.id, !on)}
                           aria-pressed={on}
-                          className={cx('rounded-full border px-2.5 py-0.5 text-xs', on ? 'text-white' : 'bg-white text-slate-500')}
+                          className={cx('rounded-full border px-2.5 py-0.5 text-xs', on ? 'text-[#fff]' : 'bg-white text-slate-500')}
                           style={on ? { backgroundColor: t.color, borderColor: t.color } : undefined}
                         >
                           {t.name}

@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Navigate } from 'react-router'
+import ThemeSwitcher from '../components/ThemeSwitcher'
 import { Alert, Button, Field, Input } from '../components/ui'
 import { friendlyError } from '../lib/errors'
 import { useAuth } from '../lib/session'
@@ -43,7 +44,8 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
+    <div className="relative flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
+      <div className="absolute top-3 right-3"><ThemeSwitcher /></div>
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-xl bg-slate-900 text-xl text-white" aria-hidden>

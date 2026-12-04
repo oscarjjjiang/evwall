@@ -119,7 +119,7 @@ export default function Timeline() {
               key={t.id}
               onClick={() => toggleTrack(t.id)}
               aria-pressed={on}
-              className={cx('rounded-full border px-3 py-1 text-sm font-medium', on ? 'text-white' : 'bg-white line-through opacity-60')}
+              className={cx('rounded-full border px-3 py-1 text-sm font-medium', on ? 'text-[#fff]' : 'bg-white line-through opacity-60')}
               style={on ? { backgroundColor: t.color, borderColor: t.color } : { color: t.color, borderColor: t.color + '66' }}
             >
               {t.name}
