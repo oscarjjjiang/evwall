@@ -3,10 +3,13 @@ import Layout from './components/Layout'
 import { Loading } from './components/ui'
 import { DirectoryProvider, useAuth, useDirectory } from './lib/session'
 import Account from './pages/Account'
+import Board from './pages/Board'
 import Login from './pages/Login'
 import MyTasks from './pages/MyTasks'
 import NotFound from './pages/NotFound'
 import SetPassword from './pages/SetPassword'
+import TaskDetail from './pages/TaskDetail'
+import TaskForm from './pages/TaskForm'
 import Members from './pages/admin/Members'
 
 function RequireAuth() {
@@ -34,6 +37,10 @@ export default function App() {
       <Route element={<RequireAuth />}>
         <Route element={<Layout />}>
           <Route index element={<MyTasks />} />
+          <Route path="board" element={<Board />} />
+          <Route path="tasks/new" element={<TaskForm />} />
+          <Route path="tasks/:id" element={<TaskDetail />} />
+          <Route path="tasks/:id/edit" element={<TaskForm />} />
           <Route path="account" element={<Account />} />
           <Route element={<RequireAdmin />}>
             <Route path="admin/members" element={<Members />} />

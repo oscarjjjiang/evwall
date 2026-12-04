@@ -4,6 +4,7 @@ import { dueLabel } from '../lib/dates'
 import { useDirectory } from '../lib/session'
 import { nextStage, prevStage, setStage } from '../lib/tasks'
 import { stageLabel, type Task } from '../lib/types'
+import ProofUploader from './ProofUploader'
 import { Badge, cx, TrackChip } from './ui'
 
 const DUE_TONE = {
@@ -27,6 +28,8 @@ export default function TaskCard({
   const { trackById, profileById, canEditTask, me } = useDirectory()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
+  const [showProof, setShowProof] = useState(false)
   const track = trackById(task.track_id)
   const owner = profileById(task.owner_id)
   const due = dueLabel(task.due_date, task.stage === 'done')
@@ -55,6 +58,7 @@ export default function TaskCard({
         <TrackChip track={track} size="sm" />
         {task.is_blocked && <Badge tone="red">Blocked</Badge>}
         {myRole && <Badge tone={myRole === 'Owner' ? 'violet' : 'sky'}>{myRole}</Badge>}
+        {task.proof_required && task.stage !== 'done' && <Badge tone="amber">Proof needed</Badge>}
       </div>
       <h3 className="text-sm leading-snug font-semibold text-slate-900">
         <Link to={`/tasks/${task.id}`} className="hover:underline">
@@ -70,7 +74,15 @@ export default function TaskCard({
       </div>
 
       {editable && (prev || next) && (
-        <div className="mt-2.5 flex gap-1.5 border-t border-slate-100 pt-2.5">
+        <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-2.5">
+          <button
+            onClick={() => setShowProof((s) => !s)}
+            aria-expanded={showProof}
+            className="rounded border border-slate-200 px-2 py-1 text-xs text-slate-600 hover:bg-slate-50"
+            aria-label={`Add proof to "${task.title}"`}
+          >
+            📎 Proof
+          </button>
           {prev && (
             <button
               disabled={busy}
@@ -93,6 +105,22 @@ export default function TaskCard({
           )}
         </div>
       )}
+      {showProof && (
+        <div className="mt-2">
+          <ProofUploader
+            compact
+            taskId={task.id}
+            onCancel={() => setShowProof(false)}
+            onAdded={() => {
+              setShowProof(false)
+              setError(null)
+              setNotice('Proof added ✓')
+              onChanged?.()
+            }}
+          />
+        </div>
+      )}
+      {notice && !showProof && <p className="mt-2 text-xs text-green-700" role="status">{notice}</p>}
       {error && (
         <p className="mt-2 rounded bg-red-50 px-2 py-1.5 text-xs text-red-800" role="alert">
           {error}{' '}

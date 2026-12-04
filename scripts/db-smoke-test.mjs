@@ -1,4 +1,4 @@
-// Phase 1 smoke test: logs in as the seed users through the real Supabase API
+// Database smoke test: logs in as the seed users through the real Supabase API
 // and checks that the database rules (RLS + triggers) behave as designed.
 // Run:  npm run test:smoke   (needs .env filled in and seed.sql loaded)
 // It puts back everything it changes.
@@ -14,7 +14,8 @@ if (!url || !key) {
 
 const PASSWORD = 'evwall-dev-123'
 const T = {
-  motorMount: 'b0000000-0000-4000-8000-000000000001', // Chris owns, in_progress, Build
+  motorMount: 'b0000000-0000-4000-8000-000000000001', // Chris owns, in_progress, Build, proof required
+  filmTest: 'b0000000-0000-4000-8000-000000000010', // Chris owns, in_progress, Media, proof optional
   weighIn: 'b0000000-0000-4000-8000-000000000005', // Chris owns, done, 1 proof
   sponsorPacket: 'b0000000-0000-4000-8000-000000000008', // Priya owns, Chris NOT on it
 }
@@ -63,7 +64,7 @@ try {
   console.log('\n-- Done requires proof --')
   {
     const { error } = await chris.from('tasks').update({ stage: 'done' }).eq('id', T.motorMount)
-    check('owner cannot mark Done without proof', !!error && /proof/i.test(error.message), error?.message ?? 'no error')
+    check('owner cannot mark Done without proof (when required)', !!error && /proof/i.test(error.message), error?.message ?? 'no error')
 
     const proof = await chris
       .from('task_proof')
@@ -74,6 +75,9 @@ try {
 
     const done = await chris.from('tasks').update({ stage: 'done' }).eq('id', T.motorMount).select('stage')
     check('owner CAN mark Done after adding proof', done.data?.[0]?.stage === 'done', done.error?.message)
+
+    const optional = await chris.from('tasks').update({ stage: 'done' }).eq('id', T.filmTest).select('stage')
+    check('task with optional proof CAN be marked Done without proof', optional.data?.[0]?.stage === 'done', optional.error?.message)
 
     const delLast = await chris.from('task_proof').delete().eq('id', proof.data?.id ?? '').select('id')
     check('cannot delete the only proof of a Done task', !!delLast.error, 'delete succeeded')
@@ -134,6 +138,7 @@ try {
 } finally {
   // Put things back the way the seed left them (admin can do anything).
   await admin.from('tasks').update({ stage: 'in_progress' }).eq('id', T.motorMount)
+  await admin.from('tasks').update({ stage: 'in_progress' }).eq('id', T.filmTest)
   await admin.from('task_proof').delete().eq('caption', 'smoke-test')
   await admin.from('tasks').update({ is_blocked: false, stage: 'not_started' }).eq('id', T.sponsorPacket)
   await admin.from('tasks').delete().eq('title', 'smoke-test task')

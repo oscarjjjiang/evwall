@@ -28,7 +28,7 @@ export const STAGES: { id: Stage; label: string; hint: string }[] = [
   { id: 'not_started', label: 'Not started', hint: 'Planned, nobody has begun yet' },
   { id: 'in_progress', label: 'In progress', hint: 'Someone is working on it' },
   { id: 'in_review', label: 'In review', hint: 'Work is done, waiting for a check' },
-  { id: 'done', label: 'Done', hint: 'Finished, with proof attached' },
+  { id: 'done', label: 'Done', hint: 'Finished and checked' },
 ]
 export const stageLabel = (s: Stage) => STAGES.find((x) => x.id === s)!.label
 export const stageIndex = (s: Stage) => STAGES.findIndex((x) => x.id === s)

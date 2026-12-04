@@ -172,6 +172,12 @@ update public.tasks
        blocked_by = 'a0000000-0000-4000-8000-000000000004'
  where id = 'b0000000-0000-4000-8000-000000000002' and not is_blocked;
 
+-- Tasks where the lead switched on "Require proof before Done"
+update public.tasks set proof_required = true
+ where id in ('b0000000-0000-4000-8000-000000000001',   -- motor mount CAD
+              'b0000000-0000-4000-8000-000000000003',   -- brake test
+              'b0000000-0000-4000-8000-000000000005');  -- car weight
+
 -- A Done task: proof first, then the stage change (the trigger checks this order)
 insert into public.task_proof (id, task_id, kind, url, caption, uploaded_by) values
   ('e0000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-000000000005', 'url',

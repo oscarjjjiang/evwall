@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test:smoke": "node --env-file=.env scripts/phase1-smoke-test.mjs"
+    "test:smoke": "node --env-file=.env scripts/db-smoke-test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

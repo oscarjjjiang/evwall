@@ -452,6 +452,7 @@ export type Database = {
           id: string
           is_blocked: boolean
           owner_id: string
+          proof_required: boolean
           sponsor_id: string | null
           stage: Database["public"]["Enums"]["task_stage"]
           start_date: string | null
@@ -474,6 +475,7 @@ export type Database = {
           id?: string
           is_blocked?: boolean
           owner_id: string
+          proof_required?: boolean
           sponsor_id?: string | null
           stage?: Database["public"]["Enums"]["task_stage"]
           start_date?: string | null
@@ -495,6 +497,7 @@ export type Database = {
           id?: string
           is_blocked?: boolean
           owner_id?: string
+          proof_required?: boolean
           sponsor_id?: string | null
           stage?: Database["public"]["Enums"]["task_stage"]
           start_date?: string | null
