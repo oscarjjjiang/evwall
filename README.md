@@ -11,9 +11,15 @@
 **An open-source workspace that keeps Electrathon teams organized, accountable
 and on schedule, from the first sketch to race day.**
 
-EVWall brings all of a team's work into one shared plan: building the car,
-winning sponsors, sharing the story and training new members. Everyone can see
-what's happening, problems surface early, and finished work comes with proof.
+EVWall brings all of a team's work (building the car, winning sponsors,
+sharing the story, training new members) into one shared plan:
+
+- **Tasks** give every piece of work an owner, a deadline and a clear picture of
+  "done", so nothing falls through the cracks and finished work comes with proof.
+- **Timeline** lays every track's work side by side, so the team sees what's
+  coming and catches delays before race day.
+- **Info hub** keeps meetings, sponsors and training in one place, so nobody has
+  to dig through group chats.
 
 > A brand-new member can log in on day one and know exactly
 > **what to work on, who to ask, and what "done" looks like.**
