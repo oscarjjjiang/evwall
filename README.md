@@ -8,17 +8,18 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-3ecf8e?logo=supabase&logoColor=white)
 
-**A free, open-source team workspace for Electrathon teams.**
-Every piece of work your team does (building the car, finding sponsors, posting
-updates, training new members) lives as a **task** in a **track**, on one shared
-board everyone can see.
+**An open-source workspace that keeps Electrathon teams organized, accountable
+and on schedule, from the first sketch to race day.**
 
-> Design goal: a brand-new member can log in on day one and know exactly
+EVWall brings all of a team's work into one shared plan: building the car,
+winning sponsors, sharing the story and training new members. Everyone can see
+what's happening, problems surface early, and finished work comes with proof.
+
+> A brand-new member can log in on day one and know exactly
 > **what to work on, who to ask, and what "done" looks like.**
 
-EVWall originated at **WOSS Electrathon**, where it was first developed by the
-club's VP and his team. It's built so any Electrathon team can run its own copy: your own name, tracks and colours, your own private
-database, no code changes needed.
+Created at **WOSS Electrathon** by the club's VP and his team, and shaped so any
+Electrathon team can make it its own.
 
 ![Board](docs/images/board.jpg)
 
