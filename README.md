@@ -8,8 +8,8 @@ board everyone can see.
 > Design goal: a brand-new member can log in on day one and know exactly
 > **what to work on, who to ask, and what "done" looks like.**
 
-EVWall started at a high school Electrathon club and is built so any Electrathon
-team can run its own copy: your own name, tracks and colours, your own private
+EVWall originated at **WOSS Electrathon**, where it was first developed by the
+club's VP and his team. It's built so any Electrathon team can run its own copy: your own name, tracks and colours, your own private
 database, no code changes needed.
 
 ![Board](docs/images/board.jpg)
@@ -110,6 +110,11 @@ docs/                  setup guide, user manual, customizing, architecture
 
 Ideas and pull requests from other Electrathon teams are very welcome: see
 [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Credits
+
+EVWall was first developed at **WOSS Electrathon** by the club's VP and his
+team, to run their own car build, and then opened up for every Electrathon team.
 
 ## License
 
