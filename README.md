@@ -1,5 +1,13 @@
 # EVWall ⚡
 
+[![CI](https://github.com/oscarjjjiang/evwall/actions/workflows/ci.yml/badge.svg)](https://github.com/oscarjjjiang/evwall/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/oscarjjjiang/evwall/actions/workflows/codeql.yml/badge.svg)](https://github.com/oscarjjjiang/evwall/actions/workflows/codeql.yml)
+[![Release](https://img.shields.io/github/v/release/oscarjjjiang/evwall)](https://github.com/oscarjjjiang/evwall/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![React 19](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-3ecf8e?logo=supabase&logoColor=white)
+
 **A free, open-source team workspace for Electrathon teams.**
 Every piece of work your team does (building the car, finding sponsors, posting
 updates, training new members) lives as a **task** in a **track**, on one shared
@@ -109,7 +117,8 @@ docs/                  setup guide, user manual, customizing, architecture
   database-level rules are already designed for it.
 
 Ideas and pull requests from other Electrathon teams are very welcome: see
-[CONTRIBUTING.md](CONTRIBUTING.md).
+[CONTRIBUTING.md](CONTRIBUTING.md) and the [open issues](https://github.com/oscarjjjiang/evwall/issues).
+Release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Credits
 

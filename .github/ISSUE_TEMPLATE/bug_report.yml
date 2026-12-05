@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in EVWall doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please **don't** include passwords, keys, your Supabase project ID or members' personal details.
+        Security problems go to the private process in [SECURITY.md](../blob/main/SECURITY.md), not here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Log in as a member
+        2. Open a task on the Board
+        3. ...
+  - type: dropdown
+    id: role
+    attributes:
+      label: Your role in EVWall
+      options: [Member, Lead, Admin, Not sure]
+  - type: input
+    id: where
+    attributes:
+      label: Browser and device
+      placeholder: e.g. Chrome on Windows, Safari on iPhone
+  - type: textarea
+    id: errors
+    attributes:
+      label: Error messages
+      description: Any message on screen, or from the browser console (F12 → Console).
+      render: text

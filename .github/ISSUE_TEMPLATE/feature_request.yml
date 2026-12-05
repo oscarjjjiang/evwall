@@ -1,0 +1,22 @@
+name: Feature idea
+description: Suggest something that would help your Electrathon team
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does your team have?
+      description: Describe the situation, e.g. "Before races we lose track of which parts still need ordering."
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: Your idea for a solution, if you have one.
+  - type: checkboxes
+    id: custom
+    attributes:
+      label: Could Club settings already do this?
+      options:
+        - label: I checked docs/CUSTOMIZING.md and this can't be done with settings today.

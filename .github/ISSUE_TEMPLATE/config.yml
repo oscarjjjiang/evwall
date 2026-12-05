@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Setup help
+    url: https://github.com/oscarjjjiang/evwall/blob/main/docs/SETUP.md#15-troubleshooting
+    about: Most setup problems are covered in the setup guide's troubleshooting table.
